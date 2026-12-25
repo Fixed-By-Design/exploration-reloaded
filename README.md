@@ -12,6 +12,7 @@ Fabric mod extracting Fixed Minecraft's exploration-focused changes into a stand
 - Sniffer dig loot expansion and related husbandry advancements.
 - Campfire-powered Elytra flight, Smokestack charges and Cloudskipper gliding, plus underwater Elytra restriction.
 - Horse, nautilus, parrot, llama, and caravan travel changes.
+- Ridden horses walk by default: sprint to gallop at their full speed.
 - Ghast harness recipes and Nether fortress harness loot.
 - Custom map decorations for outposts, ruined portals, and trail ruins.
 - Trail ruins exploration compass loot function.
