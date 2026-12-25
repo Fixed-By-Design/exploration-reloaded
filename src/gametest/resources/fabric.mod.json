@@ -10,7 +10,8 @@
             "com.akitain.explorationreloaded.teleport.TeleportTests",
             "com.akitain.explorationreloaded.goat.GoatMountTests",
             "com.akitain.explorationreloaded.map.BannerIconTests",
-            "com.akitain.explorationreloaded.mount.HorseTests"
+            "com.akitain.explorationreloaded.mount.HorseTests",
+            "com.akitain.explorationreloaded.trader.TraderMapTests"
         ],
         "main": [
             "com.akitain.explorationreloaded.teleport.TeleportTestFixtures"
