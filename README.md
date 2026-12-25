@@ -73,7 +73,7 @@ All effects use Minecraft assets: beacon activation/deactivation, amethyst chime
 ## Elytra
 
 - **Outside the End**, elytra are plain gliders. Nothing pushes them, so altitude comes from mountains and tall builds.
-- **In the End**, press **Space** in mid-flight to beat your wings. A wingbeat pushes you where you look for half a second, then the wings need two seconds to recover. The ring under the crosshair dims until they are ready.
+- **In the End**, press **Space** in mid-flight to beat your wings. A wingbeat pushes you where you look for half a second, then the wings need two seconds to recover. The dot under the crosshair fades until they are ready.
 - **Firework rockets** used in flight leave a trail of smoke and give no speed. The `exploration-reloaded:firework_boosts_flight` game rule restores the vanilla boost.
 - **X** folds the wings in mid-flight. Both keys can be changed in the controls.
 
@@ -85,7 +85,7 @@ Run `./gradlew build` with Java 25; it includes `runGameTest`. Game tests cover 
 
 For teleportation visual checks, test an emerald pair with bare blocks and with a full decorative floor plus carpet. Compare the boundary, passenger particles and countdown in first and third person, including Reduced particles. Verify that beacon activation, enrollment, rising chimes, departure, arrival and cancellation are audible at normal Blocks volume. For multiplayer, one participant should step out or take damage during preparation; bystanders should stay behind. Test a distant, unloaded destination and a Netherite pair across dimensions.
 
-For flight checks, glide in the Overworld and confirm Space does nothing, then beat your wings between End islands. Check that the ring dims and comes back, and that opening the wings with Space does not trigger a wingbeat.
+For flight checks, glide in the Overworld and confirm Space does nothing, then beat your wings between End islands. Check that the dot fades and comes back, and that opening the wings with Space does not trigger a wingbeat.
 
 ## Attribution
 

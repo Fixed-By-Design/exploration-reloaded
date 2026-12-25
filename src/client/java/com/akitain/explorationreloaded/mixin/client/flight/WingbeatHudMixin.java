@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** The wings need a moment between beats, so a ring under the crosshair dims until they have recovered. */
+/** The wings need a moment between beats, so a dot under the crosshair fades until they have recovered. */
 @Mixin(Gui.class)
 public class WingbeatHudMixin {
     private static final Identifier WINGBEAT_SPRITE =
@@ -22,7 +22,7 @@ public class WingbeatHudMixin {
     private static final int SPRITE_SIZE = 8;
     private static final int CROSSHAIR_OFFSET = 16;
     private static final int READY_TINT = 0xFFFFFFFF;
-    private static final int RECOVERING_TINT = 0x50000000;
+    private static final int RECOVERING_TINT = 0x60FFFFFF;
 
     @Inject(method = "extractCrosshair", at = @At("TAIL"))
     private void erExtractWingbeat(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
