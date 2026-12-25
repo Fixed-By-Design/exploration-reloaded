@@ -8,7 +8,8 @@
         "fabric-gametest": [
             "com.akitain.explorationreloaded.flight.CoveredHearthTests",
             "com.akitain.explorationreloaded.teleport.TeleportTests",
-            "com.akitain.explorationreloaded.goat.GoatMountTests"
+            "com.akitain.explorationreloaded.goat.GoatMountTests",
+            "com.akitain.explorationreloaded.map.BannerIconTests"
         ],
         "main": [
             "com.akitain.explorationreloaded.teleport.TeleportTestFixtures"
