@@ -22,8 +22,8 @@ public final class FlightClient {
             return;
         }
 
-        while (FlightKeys.BOOST.consumeClick()) {
-            ClientPlayNetworking.send(new FlightNetworking.SpendChargePayload());
+        while (FlightKeys.BEAT_WINGS.consumeClick()) {
+            ClientPlayNetworking.send(new FlightNetworking.BeatWingsPayload());
         }
         while (FlightKeys.FOLD_WINGS.consumeClick()) {
             ClientPlayNetworking.send(new FlightNetworking.FoldWingsPayload());

@@ -19,8 +19,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import java.util.List;
 
 /**
- * Smokestack and Cloudskipper are found, not bought: they sit in the End, alongside the elytra they
- * belong to. Every chest here is one you only reach after beating the dragon.
+ * Cloudskipper books sit in the End, alongside the elytra they belong to. Every chest here is one you only reach after beating the dragon.
  *
  * <p>Two weightings exist because Enchantment Overhaul adds its own book pool to the very same chests.
  * Stacking two full-strength pools would flood the End with books, so when it is installed ours steps
@@ -43,7 +42,7 @@ public final class FlightLoot {
     );
 
     private static final List<ResourceKey<Enchantment>> ENCHANTMENTS =
-            List.of(FlightEnchantments.SMOKESTACK, FlightEnchantments.CLOUDSKIPPER);
+            List.of(FlightEnchantments.CLOUDSKIPPER);
 
     private FlightLoot() {
     }

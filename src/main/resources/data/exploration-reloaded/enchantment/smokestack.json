@@ -2,8 +2,7 @@
   "description": {
     "translate": "enchantment.exploration-reloaded.smokestack"
   },
-  "supported_items": "#minecraft:enchantable/equippable",
-  "primary_items": "minecraft:elytra",
+  "supported_items": [],
   "weight": 2,
   "max_level": 3,
   "min_cost": {
@@ -16,6 +15,5 @@
   },
   "anvil_cost": 4,
   "slots": ["chest"],
-  "exclusive_set": "#exploration-reloaded:exclusive_set/glider",
   "effects": {}
 }

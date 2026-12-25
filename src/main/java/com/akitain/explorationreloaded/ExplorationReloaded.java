@@ -1,6 +1,5 @@
 package com.akitain.explorationreloaded;
 
-import com.akitain.explorationreloaded.flight.CampfireSafety;
 import com.akitain.explorationreloaded.teleport.TeleportRituals;
 import com.akitain.explorationreloaded.flight.ElytraEnchantability;
 import com.akitain.explorationreloaded.flight.FlightLoot;
@@ -36,7 +35,6 @@ public class ExplorationReloaded implements ModInitializer {
         ExplorationRegistries.register();
         FlightRules.register();
         FlightState.register();
-        CampfireSafety.register();
         FlightNetworking.register();
         com.akitain.explorationreloaded.goat.GoatNetworking.register();
         ElytraEnchantability.register();
