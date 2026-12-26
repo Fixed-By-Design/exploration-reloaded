@@ -7,6 +7,7 @@
     "entrypoints": {
         "fabric-gametest": [
             "com.akitain.explorationreloaded.flight.ElytraFlightTests",
+            "com.akitain.explorationreloaded.flight.RetiredSmokestackTests",
             "com.akitain.explorationreloaded.teleport.TeleportTests",
             "com.akitain.explorationreloaded.goat.GoatMountTests"
         ],

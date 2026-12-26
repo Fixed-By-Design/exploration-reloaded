@@ -29,6 +29,8 @@
         "FormCaravanGoalMixin",
         "HorseLivingEntityMixin",
         "ItemSettingsMixin",
+        "ItemStackCodecMixin",
+        "ItemStackTemplateCodecMixin",
         "ItemsMixin",
         "LeavesBlockMixin",
         "LodestoneTrackerComponentMixin",
