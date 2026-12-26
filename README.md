@@ -77,11 +77,15 @@ All effects use Minecraft assets: beacon activation/deactivation, amethyst chime
 - **Firework rockets** used in flight leave a trail of smoke and give no speed. The `exploration-reloaded:firework_boosts_flight` game rule restores the vanilla boost.
 - **X** folds the wings in mid-flight. Both keys can be changed in the controls.
 
-Campfire launches and updrafts are gone. Smokestack relied on them, so it can no longer be obtained; items that already carry it keep it without effect.
+Elytra come from the End, and only there do they find something to push against: whatever keeps the islands afloat. Each beat stirs that force into violet particles under the wings. Anywhere else, pressing the key only makes the wings flutter. The Native Skies advancement, next to the vanilla elytra one, hints at this in game.
+
+### Updating from campfire flight
+
+Campfire launches and updrafts are gone, and so is Smokestack. Existing worlds clean themselves as items load, in singleplayer and on servers: gear loses only Smokestack, and a book that held nothing else becomes a plain book. The first start after the update logs one error about removed game rules. It is harmless.
 
 ## Validation
 
-Run `./gradlew build` with Java 25; it includes `runGameTest`. Game tests cover wingbeats, their cooldown and where they work, rockets and campfires in flight, plus platform shape, decorated floors, safe arrivals, anvil consumption, explicit group enrollment, cancellations, mounts and cross-dimensional travel. Goat tests cover actual taming attempts, equipment protection and drops, milk and breeding, owner persistence, jump rearing and ram validation, native ram damage, knockback and horn drops, twelve-block jumps, native horse parity on honey with Jump Boost, and rider fall protection. Test-only code and the optional rose-gold registry fixture are kept in `src/gametest` and are not included in the mod jar. To check anvil compatibility, place Enchantment Overhaul in `build/run/gameTest/mods` before running the tests.
+Run `./gradlew build` with Java 25; it includes `runGameTest`. Game tests cover wingbeats, their cooldown and where they work, rockets and campfires in flight, the removal of Smokestack from old items, plus platform shape, decorated floors, safe arrivals, anvil consumption, explicit group enrollment, cancellations, mounts and cross-dimensional travel. Goat tests cover actual taming attempts, equipment protection and drops, milk and breeding, owner persistence, jump rearing and ram validation, native ram damage, knockback and horn drops, twelve-block jumps, native horse parity on honey with Jump Boost, and rider fall protection. Test-only code and the optional rose-gold registry fixture are kept in `src/gametest` and are not included in the mod jar. To check anvil compatibility, place Enchantment Overhaul in `build/run/gameTest/mods` before running the tests.
 
 For teleportation visual checks, test an emerald pair with bare blocks and with a full decorative floor plus carpet. Compare the boundary, passenger particles and countdown in first and third person, including Reduced particles. Verify that beacon activation, enrollment, rising chimes, departure, arrival and cancellation are audible at normal Blocks volume. For multiplayer, one participant should step out or take damage during preparation; bystanders should stay behind. Test a distant, unloaded destination and a Netherite pair across dimensions.
 

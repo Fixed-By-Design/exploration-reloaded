@@ -15,7 +15,10 @@ public interface Wingbeat {
 
     boolean explorationReloaded$isRecovering();
 
-    void explorationReloaded$startWingbeat();
+    /** False for the flutter seen outside the End, where the wings find nothing to push against. */
+    boolean explorationReloaded$isCarried();
+
+    void explorationReloaded$startWingbeat(boolean carried);
 
     static double pushShare(int phase) {
         int stroke = phase - RAISE_TICKS;

@@ -9,6 +9,8 @@ import net.minecraft.sounds.SoundEvents;
 
 /** Only the key press travels; the server checks it before anyone else sees the wings beat. */
 public final class FlightClient {
+    private static final float FLUTTER_VOLUME = 0.25F;
+    private static final float FLUTTER_PITCH = 0.6F;
 
     private FlightClient() {
     }
@@ -37,11 +39,17 @@ public final class FlightClient {
     /** Starts the beat at once instead of waiting for the server, which would make the wings feel slow. */
     private static void beatWings(LocalPlayer player) {
         Wingbeat wingbeat = (Wingbeat) player.elytraAnimationState;
-        if (!ElytraFlight.canBeatWings(player) || wingbeat.explorationReloaded$isRecovering()) {
+        if (!ElytraFlight.isGlidingSteadily(player) || wingbeat.explorationReloaded$isRecovering()) {
             return;
         }
 
-        wingbeat.explorationReloaded$startWingbeat();
+        boolean carried = ElytraFlight.canBeatWingsIn(player.level());
+        wingbeat.explorationReloaded$startWingbeat(carried);
+        if (!carried) {
+            player.playSound(SoundEvents.PHANTOM_FLAP, FLUTTER_VOLUME, FLUTTER_PITCH);
+            return;
+        }
+
         player.playSound(SoundEvents.PHANTOM_FLAP, ElytraFlight.WINGBEAT_VOLUME, 1.0F);
         ClientPlayNetworking.send(new FlightNetworking.BeatWingsPayload());
     }

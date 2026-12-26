@@ -115,14 +115,14 @@ public final class ElytraFlightTests {
     }
 
     @GameTest
-    public void smokestackStaysOnOldItemsOnly(GameTestHelper h) {
-        var enchantments = h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-        Holder<Enchantment> smokestack = enchantments.getOrThrow(ResourceKey.create(Registries.ENCHANTMENT, ExplorationReloaded.id("smokestack")));
-        Holder<Enchantment> cloudskipper = enchantments.getOrThrow(FlightEnchantments.CLOUDSKIPPER);
-        ItemStack elytra = new ItemStack(Items.ELYTRA);
-        h.assertFalse(smokestack.value().canEnchant(elytra), "Smokestack fits a new elytra");
-        h.assertTrue(cloudskipper.value().canEnchant(elytra), "Cloudskipper fits an elytra");
-        h.assertTrue(Enchantment.areCompatible(smokestack, cloudskipper), "an old Smokestack elytra accepts Cloudskipper");
+    public void firstWingbeatGrantsNativeSkies(GameTestHelper h) {
+        withGlider(h, Level.END, player -> {
+            var nativeSkies = player.level().getServer().getAdvancements().get(ExplorationReloaded.id("end/native_skies"));
+            h.assertTrue(nativeSkies != null, "the advancement loads");
+            h.assertFalse(player.getAdvancements().getOrStartProgress(nativeSkies).isDone(), "not granted before beating");
+            ElytraFlight.beatWings(player.level(), player);
+            h.assertTrue(player.getAdvancements().getOrStartProgress(nativeSkies).isDone(), "granted by the first wingbeat");
+        });
         h.succeed();
     }
 

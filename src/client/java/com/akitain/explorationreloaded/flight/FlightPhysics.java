@@ -40,8 +40,9 @@ public final class FlightPhysics {
 
     /** Lifts the body and carries it forward a little, then leaves the glide to sink until the next beat. */
     private static void applyWingbeat(LocalPlayer player) {
-        double share = Wingbeat.pushShare(((Wingbeat) player.elytraAnimationState).explorationReloaded$wingbeatPhase());
-        if (share == 0.0) {
+        Wingbeat wingbeat = (Wingbeat) player.elytraAnimationState;
+        double share = Wingbeat.pushShare(wingbeat.explorationReloaded$wingbeatPhase());
+        if (share == 0.0 || !wingbeat.explorationReloaded$isCarried()) {
             return;
         }
 

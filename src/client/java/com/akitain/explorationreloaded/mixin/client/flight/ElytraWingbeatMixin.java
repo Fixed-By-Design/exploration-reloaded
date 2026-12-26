@@ -19,6 +19,8 @@ public class ElytraWingbeatMixin implements Wingbeat {
     /** How far the wings swing above and below the glide pose, in radians. */
     @Unique
     private static final float SWING = 0.75F;
+    @Unique
+    private static final float FLUTTER_SWING = 0.2F;
 
     @Shadow
     @Final
@@ -31,6 +33,8 @@ public class ElytraWingbeatMixin implements Wingbeat {
     /** Outlives the phase, so folding the wings does not skip the recovery. */
     @Unique
     private int explorationReloaded$recovery;
+    @Unique
+    private boolean explorationReloaded$carried;
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void erAdvanceWingbeat(CallbackInfo ci) {
@@ -48,7 +52,7 @@ public class ElytraWingbeatMixin implements Wingbeat {
         if (!player.isFallFlying()) {
             this.explorationReloaded$phase = Wingbeat.LENGTH;
         } else if (started) {
-            explorationReloaded$startWingbeat();
+            explorationReloaded$startWingbeat(true);
         } else if (this.explorationReloaded$phase < Wingbeat.LENGTH) {
             this.explorationReloaded$phase++;
         }
@@ -58,7 +62,7 @@ public class ElytraWingbeatMixin implements Wingbeat {
     @Inject(method = "getRotX", at = @At("RETURN"), cancellable = true)
     private void erSwingWings(float partialTicks, CallbackInfoReturnable<Float> cir) {
         if (this.explorationReloaded$phase < Wingbeat.LENGTH) {
-            cir.setReturnValue(cir.getReturnValueF() + SWING * Wingbeat.wingHeight(this.explorationReloaded$phase + partialTicks));
+            cir.setReturnValue(cir.getReturnValueF() + (this.explorationReloaded$carried ? SWING : FLUTTER_SWING) * Wingbeat.wingHeight(this.explorationReloaded$phase + partialTicks));
         }
     }
 
@@ -73,7 +77,13 @@ public class ElytraWingbeatMixin implements Wingbeat {
     }
 
     @Override
-    public void explorationReloaded$startWingbeat() {
+    public boolean explorationReloaded$isCarried() {
+        return this.explorationReloaded$carried;
+    }
+
+    @Override
+    public void explorationReloaded$startWingbeat(boolean carried) {
+        this.explorationReloaded$carried = carried;
         this.explorationReloaded$phase = 0;
         this.explorationReloaded$recovery = Wingbeat.LENGTH;
     }
