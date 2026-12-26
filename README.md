@@ -10,7 +10,7 @@ Fabric mod extracting Fixed Minecraft's exploration-focused changes into a stand
 - Wandering trader buying trades from Fixed Minecraft's trader changes.
 - Fixed Minecraft fishing loot pools and bait behavior.
 - Sniffer dig loot expansion and related husbandry advancements.
-- Campfire-powered Elytra flight, Smokestack charges and Cloudskipper gliding, plus underwater Elytra restriction.
+- Elytra glide everywhere and beat their wings in the End, with Cloudskipper for longer glides and an underwater Elytra restriction.
 - Horse, nautilus, parrot, llama, and caravan travel changes.
 - Ridden horses walk by default: sprint to gallop at their full speed.
 - Ghast harness recipes and Nether fortress harness loot.
@@ -71,22 +71,26 @@ The charged and discharged compass share the normal compass texture and lodeston
 
 All effects use Minecraft assets: beacon activation/deactivation, amethyst chimes, local teleport sounds and restrained dust/portal particles. Sound volume follows the Blocks slider.
 
-## Covered flight stations
+## Elytra
 
-Place a trapdoor directly above a lit campfire to control its smoke:
+- **Outside the End**, elytra are plain gliders. Nothing pushes them, so altitude comes from mountains and tall builds.
+- **In the End**, press **Space** in mid-flight to beat your wings. Each beat lifts you a few blocks and carries you forward, then you sink back into the glide. Keep a steady rhythm to stay up: the wings need just over a second between beats, and you can beat again once they have settled back into the glide. A dot on screen fades until then, in first and third person.
+- **Firework rockets** used in flight leave a trail of smoke and give no speed. The `exploration-reloaded:firework_boosts_flight` game rule restores the vanilla boost.
+- **X** folds the wings in mid-flight. Both keys can be changed in the controls.
 
-- **Closed:** only a few small smoke wisps escape just above the lid, and the updraft is blocked. With Elytra equipped, crouch on the trapdoor to charge, then stand up to launch. Smokestack charges and the launch bonuses from neighbouring campfires and hay are preserved.
-- **Open:** the normal smoke column returns and the updraft passes through the trapdoor, allowing gliders to gain altitude overhead.
+Elytra come from the End, and only there do they find something to push against: whatever keeps the islands afloat. Each beat stirs that force into violet particles under the wings. Anywhere else, pressing the key only makes the wings flutter. The Native Skies advancement, next to the vanilla elytra one, hints at this in game.
 
-Both upper and lower trapdoors work, including iron trapdoors controlled by redstone. Each fire needs its own lid. Solid roofs and water still block updrafts; an extinguished fire cannot charge a glider. Smoke emitted before closing a lid fades out normally.
+### Updating from campfire flight
+
+Campfire launches and updrafts are gone, and so is Smokestack. Existing worlds clean themselves as items load, in singleplayer and on servers: gear loses only Smokestack, and a book that held nothing else becomes a plain book. The first start after the update logs one error about removed game rules. It is harmless.
 
 ## Validation
 
-Run `./gradlew build` with Java 25; it includes `runGameTest`. Game tests cover charging surfaces, unenchanted launches, Smokestack charges, hearth power and redstone lids, plus platform shape, decorated floors, safe arrivals, anvil consumption, explicit group enrollment, cancellations, mounts and cross-dimensional travel. Goat tests cover actual taming attempts, equipment protection and drops, milk and breeding, owner persistence, jump rearing and ram validation, native ram damage, knockback and horn drops, twelve-block jumps, native horse parity on honey with Jump Boost, and rider fall protection. Test-only code and the optional rose-gold registry fixture are kept in `src/gametest` and are not included in the mod jar. To check anvil compatibility, place Enchantment Overhaul in `build/run/gameTest/mods` before running the tests.
+Run `./gradlew build` with Java 25; it includes `runGameTest`. Game tests cover wingbeats, their cooldown and where they work, rockets and campfires in flight, the removal of Smokestack from old items, plus platform shape, decorated floors, safe arrivals, anvil consumption, explicit group enrollment, cancellations, mounts and cross-dimensional travel. Goat tests cover actual taming attempts, equipment protection and drops, milk and breeding, owner persistence, jump rearing and ram validation, native ram damage, knockback and horn drops, twelve-block jumps, native horse parity on honey with Jump Boost, and rider fall protection. Test-only code and the optional rose-gold registry fixture are kept in `src/gametest` and are not included in the mod jar. To check anvil compatibility, place Enchantment Overhaul in `build/run/gameTest/mods` before running the tests.
 
 For teleportation visual checks, test an emerald pair with bare blocks and with a full decorative floor plus carpet. Compare the boundary, passenger particles and countdown in first and third person, including Reduced particles. Verify that beacon activation, enrollment, rising chimes, departure, arrival and cancellation are audible at normal Blocks volume. For multiplayer, one participant should step out or take damage during preparation; bystanders should stay behind. Test a distant, unloaded destination and a Netherite pair across dimensions.
 
-For visual verification, compare open and closed lids on a single fire and on a 3×3 hearth over hay. Check both trapdoor halves, normal and soul campfires, and the reduced particle setting. Closed lids should show only small wisps; reopening should restore the tall column and lift. Check the charging HUD and takeoff in first person.
+For flight checks, glide in the Overworld and confirm Space does nothing, then beat your wings between End islands. Check that the dot fades and comes back, and that opening the wings with Space does not trigger a wingbeat.
 
 ## Attribution
 

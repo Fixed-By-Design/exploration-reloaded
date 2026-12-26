@@ -3,8 +3,8 @@
     "package": "com.akitain.explorationreloaded.mixin.client.flight",
     "compatibilityLevel": "JAVA_17",
     "client": [
-        "CampfireSmokeMixin",
-        "SmokestackHudMixin"
+        "ElytraWingbeatMixin",
+        "WingbeatHudMixin"
     ],
     "injectors": {
         "defaultRequire": 1

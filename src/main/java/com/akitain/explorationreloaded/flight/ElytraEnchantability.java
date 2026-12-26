@@ -7,7 +7,7 @@ import net.minecraft.world.item.enchantment.Enchantable;
 
 /**
  * Vanilla gives the elytra a very low enchantment value, which was fine while it had nothing worth
- * rolling. Smokestack and Cloudskipper change that, so it is raised to compete with iron armour.
+ * rolling. Cloudskipper changes that, so it is raised to compete with iron armour.
  */
 public final class ElytraEnchantability {
 

@@ -16,6 +16,5 @@
   },
   "anvil_cost": 4,
   "slots": ["chest"],
-  "exclusive_set": "#exploration-reloaded:exclusive_set/glider",
   "effects": {}
 }

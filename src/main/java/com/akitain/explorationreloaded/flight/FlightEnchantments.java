@@ -15,16 +15,10 @@ import net.minecraft.world.level.Level;
  */
 public final class FlightEnchantments {
 
-    public static final ResourceKey<Enchantment> SMOKESTACK =
-            ResourceKey.create(Registries.ENCHANTMENT, ExplorationReloaded.id("smokestack"));
     public static final ResourceKey<Enchantment> CLOUDSKIPPER =
             ResourceKey.create(Registries.ENCHANTMENT, ExplorationReloaded.id("cloudskipper"));
 
     private FlightEnchantments() {
-    }
-
-    public static int smokestackLevel(LivingEntity entity) {
-        return level(entity, SMOKESTACK);
     }
 
     public static int cloudskipperLevel(LivingEntity entity) {

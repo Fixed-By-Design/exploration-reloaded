@@ -16,9 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// Fireworks no longer propel a glider. Altitude comes from campfires instead, so flying somewhere costs
-// infrastructure rather than a stack of rockets. Previously a bespoke dragon firework was the exception;
-// it is gone, and no rocket boosts flight now.
+// Rockets are fireworks again: lit mid-glide they leave a trail of smoke instead of pushing.
 @Mixin(FireworkRocketItem.class)
 public class FireworkRocketItemMixin {
 

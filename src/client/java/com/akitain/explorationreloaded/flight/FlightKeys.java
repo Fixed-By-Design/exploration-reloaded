@@ -11,8 +11,8 @@ import org.lwjgl.glfw.GLFW;
  */
 public final class FlightKeys {
 
-    public static final KeyMapping BOOST = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-            "key.exploration-reloaded.smokestack_boost",
+    public static final KeyMapping BEAT_WINGS = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            "key.exploration-reloaded.beat_wings",
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_SPACE,
             KeyMapping.Category.MOVEMENT));

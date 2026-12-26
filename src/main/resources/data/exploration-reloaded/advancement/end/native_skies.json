@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:end/elytra",
+  "criteria": {
+    "wingbeat": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "title": {
+      "translate": "advancements.exploration-reloaded.native_skies.title"
+    },
+    "description": {
+      "translate": "advancements.exploration-reloaded.native_skies.description",
+      "with": [
+        {
+          "keybind": "key.exploration-reloaded.beat_wings"
+        }
+      ]
+    },
+    "icon": {
+      "id": "minecraft:elytra"
+    }
+  },
+  "requirements": [
+    [
+      "wingbeat"
+    ]
+  ]
+}

@@ -6,7 +6,8 @@
     "environment": "*",
     "entrypoints": {
         "fabric-gametest": [
-            "com.akitain.explorationreloaded.flight.CoveredHearthTests",
+            "com.akitain.explorationreloaded.flight.ElytraFlightTests",
+            "com.akitain.explorationreloaded.flight.RetiredSmokestackTests",
             "com.akitain.explorationreloaded.teleport.TeleportTests",
             "com.akitain.explorationreloaded.goat.GoatMountTests",
             "com.akitain.explorationreloaded.map.BannerIconTests",
