@@ -8,8 +8,8 @@ public interface Wingbeat {
     int RAISE_TICKS = 2;
     /** Share of the push given by each tick of the downstroke: it swells, then fades. */
     double[] DOWNSTROKE = {0.25, 0.35, 0.25, 0.15};
-    int RECOVERY_TICKS = 8;
-    int LENGTH = RAISE_TICKS + DOWNSTROKE.length + RECOVERY_TICKS;
+    /** The wings settle back into the glide exactly when they may beat again, so their pose shows the timing. */
+    int LENGTH = ElytraFlight.WINGBEAT_COOLDOWN_TICKS;
 
     int explorationReloaded$wingbeatPhase();
 
@@ -30,7 +30,7 @@ public interface Wingbeat {
         if (phase < lowered) {
             return 1.0F - 2.0F * ease((phase - RAISE_TICKS) / DOWNSTROKE.length);
         }
-        return ease((phase - lowered) / RECOVERY_TICKS) - 1.0F;
+        return ease((phase - lowered) / (LENGTH - lowered)) - 1.0F;
     }
 
     private static float ease(float progress) {

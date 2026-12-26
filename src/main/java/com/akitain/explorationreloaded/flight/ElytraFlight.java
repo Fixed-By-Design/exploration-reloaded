@@ -17,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
  * from here.
  */
 public final class ElytraFlight {
-    private static final int WINGBEAT_COOLDOWN_TICKS = 24;
+    public static final int WINGBEAT_COOLDOWN_TICKS = 24;
     /** Keeps the key press that opens the wings from also spending the first wingbeat. */
     private static final int WINGBEAT_STARTUP_TICKS = 10;
     private static final int SMOKE_TRAIL_TICKS = 100;
