@@ -10,7 +10,7 @@ import net.minecraft.world.phys.Vec3;
  * velocity from the glide model every tick and reports the result. Pushing from the server means every
  * impulse is half eaten before it lands, which is why upstream applies all of this locally too.
  *
- * <p>The server still decides when a wingbeat is allowed.
+ * <p>The server still checks every wingbeat before other players see it.
  */
 public final class FlightPhysics {
 

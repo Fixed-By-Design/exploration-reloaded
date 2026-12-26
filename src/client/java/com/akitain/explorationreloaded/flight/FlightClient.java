@@ -5,8 +5,9 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.sounds.SoundEvents;
 
-/** Only the keypress travels; whether anything happens is the server's call. */
+/** Only the key press travels; the server checks it before anyone else sees the wings beat. */
 public final class FlightClient {
 
     private FlightClient() {
@@ -26,11 +27,23 @@ public final class FlightClient {
         }
 
         while (FlightKeys.BEAT_WINGS.consumeClick()) {
-            ClientPlayNetworking.send(new FlightNetworking.BeatWingsPayload());
+            beatWings(player);
         }
         while (FlightKeys.FOLD_WINGS.consumeClick()) {
             ClientPlayNetworking.send(new FlightNetworking.FoldWingsPayload());
         }
+    }
+
+    /** Starts the beat at once instead of waiting for the server, which would make the wings feel slow. */
+    private static void beatWings(LocalPlayer player) {
+        Wingbeat wingbeat = (Wingbeat) player.elytraAnimationState;
+        if (!ElytraFlight.canBeatWings(player) || wingbeat.explorationReloaded$isRecovering()) {
+            return;
+        }
+
+        wingbeat.explorationReloaded$startWingbeat();
+        player.playSound(SoundEvents.PHANTOM_FLAP, ElytraFlight.WINGBEAT_VOLUME, 1.0F);
+        ClientPlayNetworking.send(new FlightNetworking.BeatWingsPayload());
     }
 
     /** Presses made on the ground would otherwise wait for the next glide, and fold the wings at takeoff. */

@@ -1,7 +1,7 @@
 package com.akitain.explorationreloaded.mixin.client.flight;
 
 import com.akitain.explorationreloaded.flight.ElytraFlight;
-import com.akitain.explorationreloaded.flight.FlightState;
+import com.akitain.explorationreloaded.flight.Wingbeat;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
@@ -38,7 +38,7 @@ public class WingbeatHudMixin {
         int x = (graphics.guiWidth() - SPRITE_SIZE) / 2;
         int offset = client.options.getCameraType().isFirstPerson() ? CROSSHAIR_OFFSET : THIRD_PERSON_OFFSET;
         int y = graphics.guiHeight() / 2 + offset;
-        int tint = FlightState.areWingsRecovering(player) ? RECOVERING_TINT : READY_TINT;
+        int tint = ((Wingbeat) player.elytraAnimationState).explorationReloaded$isRecovering() ? RECOVERING_TINT : READY_TINT;
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, WINGBEAT_SPRITE, x, y, SPRITE_SIZE, SPRITE_SIZE, tint);
     }
 }

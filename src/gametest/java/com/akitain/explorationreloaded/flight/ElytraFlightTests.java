@@ -40,16 +40,15 @@ public final class ElytraFlightTests {
             ServerLevel end = player.level();
             h.assertTrue(ElytraFlight.beatWings(end, player), "first wingbeat");
             h.assertValueEqual(FlightState.wingbeats(player), 1, "wingbeats counted");
-            h.assertTrue(FlightState.areWingsRecovering(player), "the client is told the wings recover");
             h.assertFalse(ElytraFlight.beatWings(end, player), "no second wingbeat right away");
             h.assertValueEqual(FlightState.wingbeats(player), 1, "refused wingbeats are not counted");
 
             int ticks = 0;
-            while (FlightState.areWingsRecovering(player) && ticks < 200) {
+            while (FlightState.wingbeatCooldown(player) > 0 && ticks < 200) {
                 ElytraFlight.tick(end, player);
                 ticks++;
             }
-            h.assertValueEqual(ticks, 24, "ticks to recover");
+            h.assertValueEqual(ticks, 20, "ticks before the server accepts another beat");
             h.assertTrue(ElytraFlight.beatWings(end, player), "wingbeat after recovering");
         });
         h.succeed();

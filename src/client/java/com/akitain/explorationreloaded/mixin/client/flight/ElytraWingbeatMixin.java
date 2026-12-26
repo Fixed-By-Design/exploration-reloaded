@@ -28,6 +28,9 @@ public class ElytraWingbeatMixin implements Wingbeat {
     private int explorationReloaded$beats = -1;
     @Unique
     private int explorationReloaded$phase = Wingbeat.LENGTH;
+    /** Outlives the phase, so folding the wings does not skip the recovery. */
+    @Unique
+    private int explorationReloaded$recovery;
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void erAdvanceWingbeat(CallbackInfo ci) {
@@ -35,13 +38,17 @@ public class ElytraWingbeatMixin implements Wingbeat {
             return;
         }
 
+        if (this.explorationReloaded$recovery > 0) {
+            this.explorationReloaded$recovery--;
+        }
         int beats = FlightState.wingbeats(player);
-        boolean started = this.explorationReloaded$beats >= 0 && beats != this.explorationReloaded$beats;
+        // The local player's own beats start on the key press, before the server confirms them.
+        boolean started = !player.isLocalPlayer() && this.explorationReloaded$beats >= 0 && beats != this.explorationReloaded$beats;
         this.explorationReloaded$beats = beats;
         if (!player.isFallFlying()) {
             this.explorationReloaded$phase = Wingbeat.LENGTH;
         } else if (started) {
-            this.explorationReloaded$phase = 0;
+            explorationReloaded$startWingbeat();
         } else if (this.explorationReloaded$phase < Wingbeat.LENGTH) {
             this.explorationReloaded$phase++;
         }
@@ -58,5 +65,16 @@ public class ElytraWingbeatMixin implements Wingbeat {
     @Override
     public int explorationReloaded$wingbeatPhase() {
         return this.explorationReloaded$phase;
+    }
+
+    @Override
+    public boolean explorationReloaded$isRecovering() {
+        return this.explorationReloaded$recovery > 0;
+    }
+
+    @Override
+    public void explorationReloaded$startWingbeat() {
+        this.explorationReloaded$phase = 0;
+        this.explorationReloaded$recovery = Wingbeat.LENGTH;
     }
 }

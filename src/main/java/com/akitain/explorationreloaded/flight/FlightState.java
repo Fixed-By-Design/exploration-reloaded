@@ -23,12 +23,6 @@ public final class FlightState {
             .initializer(() -> 0)
             .buildAndRegister(ExplorationReloaded.id("wingbeats"));
 
-    /** Mirrors the cooldown for the HUD, without sending a packet for every tick of it. */
-    public static final AttachmentType<Boolean> WINGS_RECOVERING = AttachmentRegistry.<Boolean>builder()
-            .syncWith(ByteBufCodecs.BOOL.cast(), AttachmentSyncPredicate.targetOnly())
-            .initializer(() -> false)
-            .buildAndRegister(ExplorationReloaded.id("wings_recovering"));
-
     private FlightState() {
     }
 
@@ -48,15 +42,7 @@ public final class FlightState {
     }
 
     public static void setWingbeatCooldown(Player player, int ticks) {
-        int cooldown = Math.max(0, ticks);
-        player.setAttached(WINGBEAT_COOLDOWN, cooldown);
-        if (areWingsRecovering(player) != cooldown > 0) {
-            player.setAttached(WINGS_RECOVERING, cooldown > 0);
-        }
-    }
-
-    public static boolean areWingsRecovering(Player player) {
-        return player.getAttachedOrElse(WINGS_RECOVERING, false);
+        player.setAttached(WINGBEAT_COOLDOWN, Math.max(0, ticks));
     }
 
     public static int wingbeats(Player player) {

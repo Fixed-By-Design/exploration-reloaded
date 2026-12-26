@@ -5,6 +5,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -17,9 +18,12 @@ import net.minecraft.world.phys.Vec3;
  * from here.
  */
 public final class ElytraFlight {
-    public static final int WINGBEAT_COOLDOWN_TICKS = 24;
+    public static final int WINGBEAT_LENGTH_TICKS = 24;
+    /** Clients start a beat before the server hears of it, so leave room for uneven latency between two beats. */
+    private static final int WINGBEAT_COOLDOWN_TICKS = WINGBEAT_LENGTH_TICKS - 4;
     /** Keeps the key press that opens the wings from also spending the first wingbeat. */
     private static final int WINGBEAT_STARTUP_TICKS = 10;
+    public static final float WINGBEAT_VOLUME = 0.8F;
     private static final int SMOKE_TRAIL_TICKS = 100;
 
     private ElytraFlight() {
@@ -34,18 +38,21 @@ public final class ElytraFlight {
         return level.dimension() == Level.END;
     }
 
+    /** Everything but the recovery, which each side counts for itself. */
+    public static boolean canBeatWings(Player player) {
+        return canBeatWingsIn(player.level()) && player.isFallFlying() && player.getFallFlyingTicks() > WINGBEAT_STARTUP_TICKS;
+    }
+
     /** Returns false when the wings cannot beat here or have not recovered yet. */
     public static boolean beatWings(ServerLevel level, ServerPlayer player) {
-        if (!canBeatWingsIn(level) || !player.isFallFlying() || player.getFallFlyingTicks() <= WINGBEAT_STARTUP_TICKS) {
-            return false;
-        }
-        if (FlightState.wingbeatCooldown(player) > 0) {
+        if (!canBeatWings(player) || FlightState.wingbeatCooldown(player) > 0) {
             return false;
         }
 
         FlightState.countWingbeat(player);
         FlightState.setWingbeatCooldown(player, WINGBEAT_COOLDOWN_TICKS);
-        level.playSound(null, player.blockPosition(), SoundEvents.PHANTOM_FLAP, SoundSource.PLAYERS, 0.8F, 0.9F + player.getRandom().nextFloat() * 0.2F);
+        // The player already heard it: their client plays the sound as the beat starts.
+        level.playSound(player, player.blockPosition(), SoundEvents.PHANTOM_FLAP, SoundSource.PLAYERS, WINGBEAT_VOLUME, 1.0F);
         return true;
     }
 
