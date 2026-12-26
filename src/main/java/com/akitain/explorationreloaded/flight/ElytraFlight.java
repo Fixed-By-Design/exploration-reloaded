@@ -17,8 +17,7 @@ import net.minecraft.world.phys.Vec3;
  * from here.
  */
 public final class ElytraFlight {
-    private static final int WINGBEAT_TICKS = 10;
-    private static final int WINGBEAT_COOLDOWN_TICKS = 40;
+    private static final int WINGBEAT_COOLDOWN_TICKS = 24;
     /** Keeps the key press that opens the wings from also spending the first wingbeat. */
     private static final int WINGBEAT_STARTUP_TICKS = 10;
     private static final int SMOKE_TRAIL_TICKS = 100;
@@ -28,7 +27,6 @@ public final class ElytraFlight {
 
     public static void tick(ServerLevel level, ServerPlayer player) {
         FlightState.setWingbeatCooldown(player, FlightState.wingbeatCooldown(player) - 1);
-        tickWingbeat(level, player);
         tickSmokeTrail(level, player);
     }
 
@@ -45,25 +43,10 @@ public final class ElytraFlight {
             return false;
         }
 
-        FlightState.setWingbeatTicks(player, WINGBEAT_TICKS);
+        FlightState.countWingbeat(player);
         FlightState.setWingbeatCooldown(player, WINGBEAT_COOLDOWN_TICKS);
-        level.playSound(null, player.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 0.4F, 1.6F);
+        level.playSound(null, player.blockPosition(), SoundEvents.PHANTOM_FLAP, SoundSource.PLAYERS, 0.8F, 0.9F + player.getRandom().nextFloat() * 0.2F);
         return true;
-    }
-
-    private static void tickWingbeat(ServerLevel level, ServerPlayer player) {
-        int remaining = FlightState.wingbeatTicks(player);
-        if (remaining <= 0) {
-            return;
-        }
-        if (!player.isFallFlying() || !canBeatWingsIn(level)) {
-            FlightState.setWingbeatTicks(player, 0);
-            return;
-        }
-
-        FlightState.setWingbeatTicks(player, remaining - 1);
-        Vec3 pos = player.position();
-        level.sendParticles(ParticleTypes.REVERSE_PORTAL, pos.x, pos.y, pos.z, 4, 0.4, 0.1, 0.4, 0.02);
     }
 
     /** A rocket lit mid-glide does not push; it just streams smoke behind the player for a while. */

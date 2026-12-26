@@ -17,11 +17,11 @@ public final class FlightState {
             .initializer(() -> 0)
             .buildAndRegister(ExplorationReloaded.id("wingbeat_cooldown"));
 
-    /** Synced because the client, which owns glide physics, turns these ticks into speed. */
-    public static final AttachmentType<Integer> WINGBEAT_TICKS = AttachmentRegistry.<Integer>builder()
-            .syncWith(ByteBufCodecs.VAR_INT.cast(), AttachmentSyncPredicate.targetOnly())
+    /** Counts wingbeats for every nearby client: each change starts one, for the push and for the animation. */
+    public static final AttachmentType<Integer> WINGBEATS = AttachmentRegistry.<Integer>builder()
+            .syncWith(ByteBufCodecs.VAR_INT.cast(), AttachmentSyncPredicate.all())
             .initializer(() -> 0)
-            .buildAndRegister(ExplorationReloaded.id("wingbeat_ticks"));
+            .buildAndRegister(ExplorationReloaded.id("wingbeats"));
 
     /** Mirrors the cooldown for the HUD, without sending a packet for every tick of it. */
     public static final AttachmentType<Boolean> WINGS_RECOVERING = AttachmentRegistry.<Boolean>builder()
@@ -59,11 +59,11 @@ public final class FlightState {
         return player.getAttachedOrElse(WINGS_RECOVERING, false);
     }
 
-    public static int wingbeatTicks(Player player) {
-        return player.getAttachedOrElse(WINGBEAT_TICKS, 0);
+    public static int wingbeats(Player player) {
+        return player.getAttachedOrElse(WINGBEATS, 0);
     }
 
-    public static void setWingbeatTicks(Player player, int ticks) {
-        player.setAttached(WINGBEAT_TICKS, Math.max(0, ticks));
+    public static void countWingbeat(Player player) {
+        player.setAttached(WINGBEATS, wingbeats(player) + 1);
     }
 }

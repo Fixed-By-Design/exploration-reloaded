@@ -10,10 +10,12 @@ import net.minecraft.world.phys.Vec3;
  * velocity from the glide model every tick and reports the result. Pushing from the server means every
  * impulse is half eaten before it lands, which is why upstream applies all of this locally too.
  *
- * <p>The server still decides whether a wingbeat is allowed and how long it lasts.
+ * <p>The server still decides when a wingbeat is allowed.
  */
 public final class FlightPhysics {
 
+    private static final double WINGBEAT_LIFT = 0.55;
+    private static final double WINGBEAT_THRUST = 0.35;
     private static final double CLOUD_LAYER = 100.0;
     private static final double CLOUDSKIPPER_CEILING = 230.0;
     private static final double GLIDE_DRAG = 0.99;
@@ -28,7 +30,7 @@ public final class FlightPhysics {
 
     private static void tick(Minecraft client) {
         LocalPlayer player = client.player;
-        if (player == null || !player.isFallFlying()) {
+        if (player == null || !player.isFallFlying() || client.isPaused()) {
             return;
         }
 
@@ -36,17 +38,20 @@ public final class FlightPhysics {
         applyCloudskipper(player);
     }
 
-    /** Steers towards the look vector rather than simply adding speed, so a wingbeat redirects the glide. */
+    /** Lifts the body and carries it forward a little, then leaves the glide to sink until the next beat. */
     private static void applyWingbeat(LocalPlayer player) {
-        if (FlightState.wingbeatTicks(player) <= 0) {
+        double share = Wingbeat.pushShare(((Wingbeat) player.elytraAnimationState).explorationReloaded$wingbeatPhase());
+        if (share == 0.0) {
             return;
         }
+
         Vec3 look = player.getLookAngle();
-        Vec3 velocity = player.getDeltaMovement();
-        player.setDeltaMovement(velocity.add(
-                look.x * 0.1 + (look.x * 1.5 - velocity.x) * 0.5,
-                look.y * 0.1 + (look.y * 1.5 - velocity.y) * 0.5,
-                look.z * 0.1 + (look.z * 1.5 - velocity.z) * 0.5));
+        double lift = WINGBEAT_LIFT * look.horizontalDistance();
+        // Climbing takes effort: the steeper the look, the less of the beat is left to move forward.
+        double thrust = WINGBEAT_THRUST * (1.0 - Math.max(0.0, look.y));
+        player.setDeltaMovement(player.getDeltaMovement()
+                .add(look.scale(thrust * share))
+                .add(0.0, lift * share, 0.0));
     }
 
     /** Gives back part of the drag instead of adding thrust, so it lengthens a glide rather than speeding it. */

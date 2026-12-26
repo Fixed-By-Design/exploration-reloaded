@@ -73,7 +73,7 @@ All effects use Minecraft assets: beacon activation/deactivation, amethyst chime
 ## Elytra
 
 - **Outside the End**, elytra are plain gliders. Nothing pushes them, so altitude comes from mountains and tall builds.
-- **In the End**, press **Space** in mid-flight to beat your wings. A wingbeat pushes you where you look for half a second, then the wings need two seconds to recover. The dot under the crosshair fades until they are ready.
+- **In the End**, press **Space** in mid-flight to beat your wings. Each beat lifts you a few blocks and carries you forward, then you sink back into the glide. Keep a steady rhythm to stay up: the wings need just over a second between beats, and the dot under the crosshair fades until they are ready.
 - **Firework rockets** used in flight leave a trail of smoke and give no speed. The `exploration-reloaded:firework_boosts_flight` game rule restores the vanilla boost.
 - **X** folds the wings in mid-flight. Both keys can be changed in the controls.
 

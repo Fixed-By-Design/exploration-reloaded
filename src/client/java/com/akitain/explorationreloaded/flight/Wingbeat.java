@@ -1,0 +1,39 @@
+package com.akitain.explorationreloaded.flight;
+
+/**
+ * One beat of the wings, counted in ticks since the server allowed it. The push and the animation both read
+ * this phase, so the body rises exactly while the wings come down.
+ */
+public interface Wingbeat {
+    int RAISE_TICKS = 2;
+    /** Share of the push given by each tick of the downstroke: it swells, then fades. */
+    double[] DOWNSTROKE = {0.25, 0.35, 0.25, 0.15};
+    int RECOVERY_TICKS = 8;
+    int LENGTH = RAISE_TICKS + DOWNSTROKE.length + RECOVERY_TICKS;
+
+    int explorationReloaded$wingbeatPhase();
+
+    static double pushShare(int phase) {
+        int stroke = phase - RAISE_TICKS;
+        return stroke >= 0 && stroke < DOWNSTROKE.length ? DOWNSTROKE[stroke] : 0.0;
+    }
+
+    /** From -1 with the wings fully lowered to 1 fully raised. */
+    static float wingHeight(float phase) {
+        int lowered = RAISE_TICKS + DOWNSTROKE.length;
+        if (phase <= 0 || phase >= LENGTH) {
+            return 0.0F;
+        }
+        if (phase < RAISE_TICKS) {
+            return ease(phase / RAISE_TICKS);
+        }
+        if (phase < lowered) {
+            return 1.0F - 2.0F * ease((phase - RAISE_TICKS) / DOWNSTROKE.length);
+        }
+        return ease((phase - lowered) / RECOVERY_TICKS) - 1.0F;
+    }
+
+    private static float ease(float progress) {
+        return progress * progress * (3.0F - 2.0F * progress);
+    }
+}

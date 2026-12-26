@@ -39,17 +39,17 @@ public final class ElytraFlightTests {
         withGlider(h, Level.END, player -> {
             ServerLevel end = player.level();
             h.assertTrue(ElytraFlight.beatWings(end, player), "first wingbeat");
-            h.assertTrue(FlightState.wingbeatTicks(player) > 0, "the wingbeat pushes");
+            h.assertValueEqual(FlightState.wingbeats(player), 1, "wingbeats counted");
             h.assertTrue(FlightState.areWingsRecovering(player), "the client is told the wings recover");
             h.assertFalse(ElytraFlight.beatWings(end, player), "no second wingbeat right away");
+            h.assertValueEqual(FlightState.wingbeats(player), 1, "refused wingbeats are not counted");
 
             int ticks = 0;
             while (FlightState.areWingsRecovering(player) && ticks < 200) {
                 ElytraFlight.tick(end, player);
                 ticks++;
             }
-            h.assertValueEqual(ticks, 40, "ticks to recover");
-            h.assertValueEqual(FlightState.wingbeatTicks(player), 0, "the push is over");
+            h.assertValueEqual(ticks, 24, "ticks to recover");
             h.assertTrue(ElytraFlight.beatWings(end, player), "wingbeat after recovering");
         });
         h.succeed();
@@ -60,7 +60,7 @@ public final class ElytraFlightTests {
         for (ResourceKey<Level> dimension : List.of(Level.OVERWORLD, Level.NETHER)) {
             withGlider(h, dimension, player -> {
                 h.assertFalse(ElytraFlight.beatWings(player.level(), player), "no wingbeat in " + dimension.identifier());
-                h.assertValueEqual(FlightState.wingbeatTicks(player), 0, "push in " + dimension.identifier());
+                h.assertValueEqual(FlightState.wingbeats(player), 0, "wingbeats in " + dimension.identifier());
             });
         }
         h.succeed();
@@ -74,17 +74,6 @@ public final class ElytraFlightTests {
             setGlideTicks(player, GLIDING_FOR_A_WHILE);
             player.stopFallFlying();
             h.assertFalse(ElytraFlight.beatWings(player.level(), player), "no wingbeat without gliding");
-        });
-        h.succeed();
-    }
-
-    @GameTest
-    public void foldingTheWingsEndsTheWingbeat(GameTestHelper h) {
-        withGlider(h, Level.END, player -> {
-            h.assertTrue(ElytraFlight.beatWings(player.level(), player), "wingbeat");
-            player.stopFallFlying();
-            ElytraFlight.tick(player.level(), player);
-            h.assertValueEqual(FlightState.wingbeatTicks(player), 0, "push after folding the wings");
         });
         h.succeed();
     }
