@@ -1,13 +1,13 @@
 package com.akitain.explorationreloaded.mixin;
 
-import com.akitain.explorationreloaded.ExplorationCustomData;
+import com.akitain.explorationreloaded.world.SurfaceBiomeSearch;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.players.ProfileResolver;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
@@ -38,10 +38,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
-import java.util.Set;
-import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 @Mixin(WanderingTrader.class)
@@ -296,18 +293,13 @@ public abstract class WanderingTraderEntityTradeMixin {
         }
 
         int map = randomInt(trader, 6);
-        ExplorationCustomData.biomeSearch = biomeKey(map);
-
-        List<ResourceKey<Biome>> biomes = List.of();
-        Set<ResourceKey<Biome>> copiedBiomes = Set.copyOf(biomes);
-        Objects.requireNonNull(copiedBiomes);
-        Predicate<Holder<Biome>> predicate = copiedBiomes::contains;
-        com.mojang.datafixers.util.Pair<BlockPos, Holder<Biome>> pair = serverWorld.findClosestBiome3d(predicate.negate(), trader.blockPosition(), 6400, 32, 64);
-        if (pair == null) {
-            return Items.MAP.getDefaultInstance();
+        ServerChunkCache chunks = serverWorld.getChunkSource();
+        BlockPos position = SurfaceBiomeSearch.findNearest(chunks.getGenerator().getBiomeSource(), chunks.randomState().sampler(),
+                trader.blockPosition(), serverWorld.getSeaLevel(), biomeKey(map), trader.getRandom());
+        if (position == null) {
+            return createSherdStack(trader);
         }
 
-        BlockPos position = pair.getFirst();
         ItemStack mapStack = MapItem.create(serverWorld, position.getX(), position.getZ(), (byte) 2, true, true);
         MapItem.renderBiomePreviewMap(serverWorld, mapStack);
 

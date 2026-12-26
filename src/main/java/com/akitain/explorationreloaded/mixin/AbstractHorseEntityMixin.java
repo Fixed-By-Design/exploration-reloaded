@@ -29,19 +29,22 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 
 @Mixin(AbstractHorse.class)
-public class AbstractHorseEntityMixin {
+public abstract class AbstractHorseEntityMixin extends Animal {
     @Unique
     private static final int ARMOR_SLOT = 1;
     @Unique
@@ -66,6 +69,16 @@ public class AbstractHorseEntityMixin {
 
     @Shadow
     protected SimpleContainer inventory;
+
+    protected AbstractHorseEntityMixin(EntityType<? extends Animal> entityType, Level level) {
+        super(entityType, level);
+    }
+
+    // Vanilla refuses to sprint on horses, which would leave riders stuck at the walking cap below.
+    @Override
+    public boolean canSprint() {
+        return true;
+    }
 
     static {
         RAGE_CHANCE.put(Items.NETHERITE_HORSE_ARMOR, 1F);

@@ -20,7 +20,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -105,27 +104,21 @@ public class MapStateMixin implements MapStateAccessor {
     private MapDecoration mapTypeAsCustomName(Holder<MapDecorationType> registryEntry, byte x, byte z, byte rotation, Optional<Component> optional,
                                    @Local(argsOnly = true) Holder<MapDecorationType> type,
                                    @Local(argsOnly = true) Component text) {
-        if (text != null) {
-            if (Objects.requireNonNull(text.tryCollapseToString()).charAt(0) == '¶') {
-                String[] s = text.tryCollapseToString().split("¶");
-                type = getMapType(s[1]);
-                return new MapDecoration(type, x, z, rotation, Optional.empty());
-            }
+        String name = text == null ? null : text.tryCollapseToString();
+        if (name == null || name.length() < 2) {
+            return new MapDecoration(type, x, z, rotation, optional);
+        }
 
-            if (Objects.requireNonNull(text.tryCollapseToString()).charAt(0) == '[') {
-                String[] s = text.tryCollapseToString().split("\\[");
-                if (s.length == 2) {
-                    String[] s2 = s[1].split("]");
-                    Holder<MapDecorationType> type2 = getMapTypeLimited(s2[0]);
-                    if (type2 != null) {
-                        if (s2.length == 1) {
-                            return new MapDecoration(type2, x, z, rotation, Optional.empty());
-                        } else if (s2.length == 2) {
-                            if (s2[1].charAt(0) == ' ') s2[1] = s2[1].substring(1);
-                            return new MapDecoration(type2, x, z, rotation, Optional.of(Component.nullToEmpty(s2[1])));
-                        }
-                    }
-                }
+        if (name.charAt(0) == '¶') {
+            return new MapDecoration(getMapType(name.substring(1)), x, z, rotation, Optional.empty());
+        }
+
+        if (name.charAt(0) == '[' && name.lastIndexOf('[') == 0) {
+            int close = name.indexOf(']');
+            Holder<MapDecorationType> icon = getMapTypeLimited(name.substring(1, close < 0 ? name.length() : close));
+            if (icon != null) {
+                String label = close < 0 ? "" : name.substring(close + 1).stripLeading();
+                return new MapDecoration(icon, x, z, rotation, label.isEmpty() ? Optional.empty() : Optional.of(Component.literal(label)));
             }
         }
         return new MapDecoration(type, x, z, rotation, optional);
@@ -192,7 +185,7 @@ public class MapStateMixin implements MapStateAccessor {
                     try {
                         int i = Integer.parseInt(name.substring(1));
                         newBanners.add(new MapBanner(banner.pos(), banner.color(), Optional.of(Component.nullToEmpty("¶"+updateNames[i]))));
-                    } catch (NumberFormatException e) {
+                    } catch (NumberFormatException | IndexOutOfBoundsException e) {
                         newBanners.add(banner);
                     }
                 }

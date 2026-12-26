@@ -9,7 +9,6 @@
         "AbstractDonkeyEntityMixin",
         "AbstractHorseEntityMixin",
         "ApplyBonusLootFunctionMixin",
-        "BiomeSourceMixin",
         "CauldronBehaviorMixin",
         "map_book.CartographyTableScreenHandlerMixin",
         "map_book.FilledMapItemMixin",
